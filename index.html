@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEV CHALLENGE — Desafios de programação</title>
+<meta name="theme-color" content="#070707">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070707;--panel:#0d0d0d;--line:#272727;--red:#e5192d;--redd:#7d0d18;--w:#f4f4f2;--mute:#8c8c8c;--ok:#22c55e;--r:4px;
+--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{min-height:100vh;color:var(--w);font:400 16px/1.55 var(--sans);
+background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:rgba(7,7,7,.9);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font:800 17px/1 var(--sans);letter-spacing:.06em}
+.brand .mark{display:grid;place-items:center;width:30px;height:30px;background:var(--red);color:#000;font:700 14px var(--mono);border-radius:var(--r)}
+.top .meta{font:500 12px var(--mono);color:var(--mute)}
+main{max-width:1100px;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(16px,4vw,32px) 80px}
+.view{animation:in .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.eyebrow{font:500 12px var(--mono);color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--red);color:#fff;font:700 13px var(--mono);letter-spacing:.08em;border-radius:var(--r);transition:box-shadow .2s,transform .15s,background .2s}
+.btn:hover:not(:disabled){box-shadow:0 0 22px rgba(229,25,45,.55);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:none}
+.btn:disabled{background:#1b1b1b;color:#555;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--w)}
+.btn.ghost:hover:not(:disabled){border-color:var(--red);box-shadow:0 0 18px rgba(229,25,45,.3)}
+.btn.big{min-height:56px;padding:0 34px;font-size:14px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,64px);align-items:center;min-height:60vh}
+h1{font:800 clamp(34px,6vw,68px)/1.02 var(--sans);letter-spacing:-.02em}
+h1 em{font-style:normal;border-bottom:4px solid var(--red)}
+.lead{margin:22px 0 30px;color:#bdbdbd;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.hint{font:400 12px var(--mono);color:var(--mute)}
+.term{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);box-shadow:0 0 60px rgba(229,25,45,.08)}
+.tbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font:400 12px var(--mono);color:var(--mute)}
+.tbar i{width:9px;height:9px;border-radius:50%;background:#2b2b2b}.tbar i:first-child{background:var(--red)}
+.tbar span{margin-left:auto}
+.term pre{padding:18px;min-height:230px;font:400 13.5px/1.7 var(--mono);color:#d8d8d8;white-space:pre-wrap}
+.term pre::after{content:"";display:inline-block;width:8px;height:15px;background:var(--red);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* menu */
+.mhead h2{font:800 clamp(28px,4.5vw,44px)/1.1 var(--sans);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:10px 0 32px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{display:flex;flex-direction:column;gap:12px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);animation:in .5s both;transition:border-color .2s,box-shadow .25s,transform .2s}
+.card:hover{border-color:var(--red);box-shadow:0 0 30px rgba(229,25,45,.18);transform:translateY(-3px)}
+.ctop{display:flex;justify-content:space-between;align-items:center}
+.gl{display:grid;place-items:center;min-width:52px;height:44px;padding:0 10px;border:1px solid var(--red);color:var(--red);font:700 16px var(--mono);border-radius:var(--r)}
+.idx{font:400 12px var(--mono);color:#555}
+.card h3{font:800 26px var(--sans)}
+.card p{color:#a9a9a9;font-size:15px;flex:1}
+.card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);padding-top:14px}
+dt{font:400 10px var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+dd{font:700 14px var(--mono)}dd.red{color:var(--red)}
+.card .btn{margin-top:6px}
+
+/* loading */
+.load{max-width:460px;margin:12vh auto 0}
+.load pre{font:400 13px/1.8 var(--mono);color:#cfcfcf;min-height:96px;margin-bottom:18px}
+
+/* quiz */
+.qhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;font:500 12px var(--mono)}
+.back{color:var(--mute);padding:8px 0}.back:hover{color:var(--w)}
+.tag{padding:4px 10px;border:1px solid var(--red);color:var(--red);border-radius:var(--r);letter-spacing:.08em}
+.cnt{margin-left:auto;color:var(--mute)}.cnt b{color:var(--w)}
+.bar{height:4px;background:#1a1a1a;border-radius:2px;overflow:hidden;margin-bottom:34px}
+.bar i{display:block;height:100%;width:0;background:var(--red);box-shadow:0 0 12px var(--red);transition:width .6s cubic-bezier(.3,.7,.2,1)}
+.qt{font:700 clamp(20px,3vw,28px)/1.3 var(--sans);margin-bottom:20px;max-width:34em}
+.code{margin:0 0 24px;padding:16px 18px;background:#040404;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:var(--r);overflow-x:auto;font:400 13.5px/1.7 var(--mono);color:#e4e4e4;tab-size:2}
+.opts{display:grid;gap:10px;margin-bottom:22px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);transition:border-color .15s,background .15s,transform .15s}
+.opt:hover:not(:disabled){border-color:#555;transform:translateX(3px)}
+.opt .ltr{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);font:700 12px var(--mono);border-radius:var(--r);color:var(--mute)}
+.opt .tx{padding-top:3px;font-size:15.5px}
+.opt.sel{border-color:var(--w);background:#141414;box-shadow:inset 3px 0 0 var(--red)}
+.opt.sel .ltr{background:var(--red);border-color:var(--red);color:#fff}
+.opt.ok{border-color:var(--ok);background:rgba(34,197,94,.09);animation:pop .35s}
+.opt.ok .ltr{background:var(--ok);border-color:var(--ok);color:#000}
+.opt.bad{border-color:var(--red);background:rgba(229,25,45,.12);animation:shake .35s}
+.opt.bad .ltr{background:var(--red);border-color:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+@keyframes pop{50%{transform:scale(1.012)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.why{margin-top:24px;padding:16px 18px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);animation:in .35s both;font-size:15px;color:#cfcfcf}
+.why b{display:block;font:700 12px var(--mono);letter-spacing:.08em;margin-bottom:6px}
+.why.g b{color:var(--ok)}.why.r b{color:var(--red)}
+
+/* result */
+.res h2{font:800 clamp(30px,5vw,50px)/1.05 var(--sans);margin-bottom:34px}
+.rrow{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,56px);align-items:center;margin-bottom:34px}
+.ring{position:relative;width:220px;height:220px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}.ring .bg{stroke:#1d1d1d}
+.ring .fg{stroke:var(--red);stroke-linecap:butt;filter:drop-shadow(0 0 6px rgba(229,25,45,.7));transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)}
+.rc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.rc b{font:800 44px var(--sans)}.rc span{font:400 11px var(--mono);color:var(--mute)}
+.rank{display:inline-block;padding:6px 14px;background:var(--red);color:#fff;font:700 13px var(--mono);letter-spacing:.1em;border-radius:var(--r);animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 22px rgba(229,25,45,.7)}}
+.msg{margin:14px 0 22px;color:#bdbdbd;max-width:44ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats>div{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.stats dd{font:700 20px var(--mono)}.stats small{color:var(--mute);font-size:12px}
+.confetti{position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--red);animation:burst 1.1s cubic-bezier(.1,.7,.3,1) forwards;pointer-events:none}
+.confetti:nth-child(3n){background:var(--w)}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--a));opacity:0}}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;font:400 12px var(--mono);color:#555}
+
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.term{order:2}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.rrow{grid-template-columns:1fr;justify-items:center;text-align:center}.stats{width:100%}.msg{margin-inline:auto}.top .meta{display:none}.actions .btn{flex:1 1 100%}.ring{width:190px;height:190px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" id="brand" href="#" aria-label="DEV CHALLENGE"><span class="mark">&gt;_</span>DEV CHALLENGE</a>
+  <span class="meta">v1.0 · nível: extremo</span>
+</header>
+<main id="app"></main>
+<footer>DEV CHALLENGE · feito para quem já quebrou produção</footer>
+
+<script>
+/* ============ BANCO DE PERGUNTAS ============
+   formato: [enunciado, código|null, [CORRETA, errada, errada, errada], explicação]
+   (a ordem das alternativas é embaralhada em tempo de execução) */
+
+const HTMLQ=[
+[`Sobre scripts externos, qual afirmação é correta?`,null,
+[`defer executa após o parse do documento, mantendo a ordem; async executa assim que baixa, sem ordem garantida`,`defer e async garantem a ordem de execução dos scripts`,`async espera o DOMContentLoaded antes de executar`,`defer bloqueia o parser até o script terminar de rodar`],
+`Scripts defer rodam em ordem, depois do parse e antes do DOMContentLoaded. Scripts async rodam assim que ficam prontos, em qualquer ordem.`],
+[`Qual DOM o parser produz para o markup abaixo?`,`<p>Texto<div>Bloco</div></p>`,
+[`Um p com "Texto", o div como irmão e um p vazio depois`,`Um único p contendo o texto e o div`,`O div é descartado por ser inválido dentro de p`,`O div vem antes do p, com o texto dentro dele`],
+`O início de <div> fecha o <p> implicitamente. O </p> solto vira um <p> vazio.`],
+[`O que acontece ao clicar no texto "E-mail"?`,`<label for="email">E-mail</label>\n<input type="email" name="email">`,
+[`Nada: for referencia o id, e o input não tem id`,`O input recebe foco, pois name casa com for`,`O navegador procura por name quando não há id`,`O formulário é enviado`],
+`O atributo for aponta para o id do controle, nunca para name.`],
+[`Qual afirmação sobre o atributo rel em links é correta?`,null,
+[`noreferrer omite o cabeçalho Referer e também implica noopener`,`nofollow impede o acesso a window.opener`,`noopener omite o cabeçalho Referer`,`external bloqueia a execução de scripts da página aberta`],
+`noopener corta window.opener; noreferrer corta o Referer e inclui o efeito de noopener. nofollow é só dica para buscadores.`],
+[`Viewport de 500px e DPR 2. Qual arquivo o navegador tende a escolher?`,`<img src="a.jpg"\n  srcset="a-400.jpg 400w, a-800.jpg 800w"\n  sizes="(max-width:600px) 100vw, 50vw">`,
+[`a-800.jpg: o slot é 500px, pede ~1000w, e 800w é o maior candidato`,`a.jpg: src tem prioridade sobre srcset`,`a-400.jpg: o menor arquivo sempre vence`,`Nenhum: sizes só funciona dentro de picture`],
+`Com sizes=100vw, o slot mede 500px; com DPR 2 o ideal seria 1000w. Sem candidato maior, escolhe-se o de 800w. src é só fallback.`],
+[`O que acontece ao clicar no botão?`,`<form action="/salvar" method="post">\n  <button onclick="validar()">Salvar</button>\n</form>`,
+[`validar() roda e, se o evento não for cancelado, o formulário é enviado`,`Apenas validar() roda: sem type="submit" não envia`,`Nada acontece, pois falta o atributo type`,`O formulário é enviado antes de validar() rodar`],
+`O type padrão de button dentro de form é submit. O handler de click roda antes do envio.`],
+[`Qual a diferença de dialog.showModal() para dialog.show()?`,null,
+[`showModal() usa a top layer, deixa o resto da página inerte e fecha com Esc`,`showModal() apenas escurece o fundo com ::backdrop`,`show() é o único que aceita o atributo open`,`showModal() exige um form method="get" dentro do dialog`],
+`showModal() torna o diálogo modal de verdade: top layer, restante inerte, foco preso e Esc fecha.`],
+[`Como ler o valor de data-user-id via JavaScript?`,`<div id="u" data-user-id="7"></div>`,
+[`u.dataset.userId`,`u.dataset.user-id`,`u.data.userId`,`u.dataset.userid`],
+`Atributos data-* viram camelCase em dataset: data-user-id → dataset.userId. (dataset["user-id"] não funciona.)`],
+[`form.checkValidity() retorna o quê?`,`<form>\n  <input id="cep" pattern="[0-9]{5}" value="">\n</form>`,
+[`true: pattern não é aplicada a valor vazio sem required`,`false: o valor vazio não casa com o padrão`,`false: pattern exige o atributo required`,`Lança exceção por falta de name`],
+`A validação de pattern só ocorre com valor não vazio. Para exigir preenchimento é preciso required.`],
+[`Qual destes é um filho direto válido de <ul>, segundo a especificação?`,null,
+[`<template>`,`<div>`,`<span>`,`<p>`],
+`Além de <li>, o conteúdo permitido de ul inclui elementos que dão suporte a scripts, como <template> e <script>.`],
+[`Como fazer um grupo de <details> abrir um por vez, sem JavaScript?`,null,
+[`Usar o mesmo atributo name em todos os details do grupo`,`Adicionar role="accordion" ao container`,`Usar o atributo group="faq"`,`Não é possível sem JavaScript`],
+`Em navegadores modernos, details com o mesmo name formam um acordeão exclusivo.`],
+[`Qual o efeito do atributo inert em uma subárvore?`,null,
+[`Não recebe foco nem cliques, e é ignorada por tecnologias assistivas`,`Apenas reduz a opacidade dos elementos`,`Bloqueia só eventos de mouse, mantendo o foco por teclado`,`Equivale a display:none`],
+`Elementos inertes continuam visíveis, mas ignoram interação, não podem ser focados e ficam fora da árvore de acessibilidade.`],
+[`Para qual URL o link aponta?`,`<base href="https://cdn.exemplo.com/app/">\n<a href="../ajuda.html">Ajuda</a>`,
+[`https://cdn.exemplo.com/ajuda.html`,`https://cdn.exemplo.com/app/ajuda.html`,`https://cdn.exemplo.com/app/../ajuda.html`,`O domínio atual da página, ignorando base`],
+`base muda a URL de referência para links relativos. ../ sobe um nível, saindo de /app/.`],
+[`Qual o problema deste botão?`,`<button aria-hidden="true">Fechar</button>`,
+[`Continua focável pelo teclado, mas fica invisível para leitores de tela`,`aria-hidden remove o botão da ordem de tabulação`,`aria-hidden esconde o botão visualmente`,`Nenhum: é a forma recomendada de ocultar controles`],
+`aria-hidden afeta só a árvore de acessibilidade. O foco continua, gerando um controle "fantasma" para quem usa leitor de tela.`],
+[`Com o checkbox desmarcado, qual corpo o navegador envia?`,`<form method="post">\n  <input type="checkbox" name="news" value="1">\n  <input name="nome" value="Ana">\n</form>`,
+[`nome=Ana`,`news=&nome=Ana`,`news=0&nome=Ana`,`news=off&nome=Ana`],
+`Checkboxes e radios desmarcados simplesmente não entram no conjunto de dados do formulário.`]
+];
+
+const CSSQ=[
+[`Qual a especificidade do seletor abaixo (ids, classes, tipos)?`,`:is(#nav, .menu) a { color: red; }`,
+[`(1,0,1)`,`(0,1,1)`,`(1,1,1)`,`(0,0,1)`],
+`:is() assume a especificidade do argumento mais específico (#nav = 1,0,0), somada ao tipo a. Já :where() sempre vale zero.`],
+[`Qual a margem efetiva acima do bloco .filho?`,`/* .pai sem padding nem border */\n.pai   { margin-top: 10px; }\n.filho { margin-top: 20px; }\n/* <div class="pai"><div class="filho"></div></div> */`,
+[`20px`,`30px`,`10px`,`0px`],
+`Margens verticais adjacentes pai/primeiro filho colapsam e prevalece a maior.`],
+[`Quando .x e .b se sobrepõem, quem aparece por cima?`,`.a    { position: relative; z-index: 1; }\n.a .x { position: absolute; z-index: 9999; }\n.b    { position: relative; z-index: 2; }`,
+[`.b, porque .a cria um contexto de empilhamento com z-index 1`,`.x, porque 9999 é maior que 2`,`Depende da ordem no HTML, ignorando z-index`,`Nenhum: z-index não vale com position relative`],
+`.x só compete dentro do contexto de .a. Entre contextos irmãos, compara-se 1 contra 2.`],
+[`A que equivale flex: 1?`,null,
+[`flex-grow: 1; flex-shrink: 1; flex-basis: 0%`,`flex-grow: 1; flex-shrink: 0; flex-basis: auto`,`flex-grow: 1; flex-shrink: 1; flex-basis: auto`,`flex-grow: 0; flex-shrink: 1; flex-basis: 100%`],
+`Com um único número, o shorthand define grow, shrink 1 e basis 0%.`],
+[`Container de 700px, sem gap e só 2 itens. Qual a largura de cada coluna?`,`.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}`,
+[`350px`,`233,33px`,`200px`,`700px`],
+`auto-fit colapsa trilhos vazios, então as 2 colunas dividem os 700px. Com auto-fill seriam 3 trilhos de ~233px.`],
+[`Qual a largura da área de conteúdo?`,`.box {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid;\n  box-sizing: border-box;\n}`,
+[`150px`,`200px`,`190px`,`250px`],
+`Com border-box, width inclui padding e borda: 200 − 40 − 10 = 150px.`],
+[`Qual a margin-bottom computada de p, em px, com o tamanho de fonte padrão do navegador (16px)?`,`html { font-size: 62.5%; }\np { font-size: 1.6rem; margin-bottom: 2em; }`,
+[`32px`,`20px`,`3,2px`,`16px`],
+`62,5% de 16px = 10px; 1.6rem = 16px; 2em é relativo à fonte do próprio p: 32px.`],
+[`Por que o cabeçalho position: sticky não gruda ao rolar?`,null,
+[`Um ancestral tem overflow: hidden (ou auto), tornando-se o contêiner de rolagem`,`sticky só funciona com display: flex`,`sticky exige z-index negativo`,`Falta definir bottom: 0`],
+`O sticky usa o ancestral de rolagem mais próximo. overflow diferente de visible em um pai quebra o comportamento esperado.`],
+[`Qual elemento cada seletor atinge?`,`/* <div><h2>T</h2><p>1</p><p>2</p></div> */\np:nth-child(2)\np:nth-of-type(2)`,
+[`nth-child(2): o primeiro p; nth-of-type(2): o segundo p`,`Ambos: o segundo p`,`nth-child(2): o segundo p; nth-of-type(2): o primeiro p`,`Ambos: o primeiro p`],
+`nth-child conta todos os irmãos (h2 é o 1º, o primeiro p é o 2º). nth-of-type conta só irmãos do mesmo tipo.`],
+[`Qual destas propriedades é herdada por padrão?`,null,
+[`visibility`,`overflow`,`position`,`opacity`],
+`visibility, color e as de fonte são herdadas. overflow, position, opacity e display não.`],
+[`O que é necessário para a regra @container (min-width: 400px) afetar um elemento filho?`,null,
+[`Um ancestral com container-type definido (ex.: inline-size)`,`Um ancestral com display: container`,`Nada: @container usa sempre a viewport`,`O filho precisa ter position: relative`],
+`Sem container-type, o ancestral não forma um contêiner de consulta e a regra nunca casa.`],
+[`Qual a cor de um elemento a?`,`@layer tema { a { color: blue; } }\n* { color: red; }`,
+[`red: estilos fora de camadas vencem os de camadas, sem importar a especificidade`,`blue: a é mais específico que *`,`blue: camadas sempre têm prioridade`,`Indefinido: depende da ordem no arquivo`],
+`CSS sem camada tem precedência sobre qualquer camada para declarações normais. E * se aplica diretamente ao a.`],
+[`Quais propriedades são, em geral, as mais baratas para animar (sem recalcular layout nem repintar)?`,null,
+[`transform e opacity`,`width e height`,`top e left`,`margin e padding`],
+`transform e opacity podem ser tratadas pelo compositor da GPU. As demais disparam layout.`],
+[`Com viewport de 600px e 1rem = 16px, qual o font-size resultante?`,`font-size: clamp(1rem, 2vw + 0.5rem, 2rem);`,
+[`20px`,`12px`,`16px`,`32px`],
+`2vw = 12px; 0,5rem = 8px; soma 20px, dentro do intervalo 16px–32px.`],
+[`O que este seletor atinge?`,`a:has(> img)`,
+[`Links que têm uma img como filho direto`,`Imagens que estão dentro de links`,`O link anterior a uma img`,`Todos os links da página que contenham texto`],
+`:has() é o seletor relacional: seleciona o elemento pelo que ele contém.`]
+];
+
+const JSQ=[
+[`Qual a saída?`,`console.log(typeof null, typeof NaN, typeof [], typeof undefined)`,
+[`object number object undefined`,`null number array undefined`,`object NaN object undefined`,`object number array undefined`],
+`typeof null é "object" (bug histórico), NaN é number e arrays são "object".`],
+[`Qual a ordem de saída?`,`console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nqueueMicrotask(() => console.log('D'));\nconsole.log('E');`,
+[`A E C D B`,`A E B C D`,`A C D E B`,`A E D C B`],
+`Código síncrono primeiro (A, E). Depois a fila de microtarefas, em ordem de enfileiramento (C, D). setTimeout fica para a fila de macrotarefas (B).`],
+[`Qual o valor impresso?`,`const fns = [];\nfor (let i = 0; i < 3; i++) {\n  fns.push(() => i);\n  i++;\n}\nconsole.log(fns.map(f => f()));`,
+[`[1, 3]`,`[0, 2]`,`[3, 3, 3]`,`[1, 2, 3]`],
+`Cada iteração tem seu próprio binding de i. O i++ do corpo altera o binding da iteração atual; depois o valor é copiado e incrementado no próximo. São 2 closures: 1 e 3.`],
+[`Qual a saída?`,`const o = {\n  n: 'x',\n  f() { return () => this.n; },\n  g: () => this?.n\n};\nconsole.log(o.f()(), o.g());`,
+[`x undefined`,`x x`,`undefined undefined`,`undefined x`],
+`A arrow dentro de f herda this de f (o objeto). A arrow g usa o this do escopo externo, não o objeto.`],
+[`Quais os valores impressos, em ordem?`,`console.log([] == ![], NaN === NaN, Object.is(NaN, NaN));`,
+[`true false true`,`false false true`,`true true true`,`false true false`],
+`![] é false; [] vira "" e depois 0, igual a false. NaN nunca é === a si mesmo, mas Object.is trata como igual.`],
+[`Qual o resultado?`,`console.log([10, 1, 5, 2].sort());`,
+[`[1, 10, 2, 5]`,`[1, 2, 5, 10]`,`[10, 5, 2, 1]`,`[10, 1, 5, 2]`],
+`Sem comparador, sort converte para string e compara em ordem lexicográfica.`],
+[`O que é impresso?`,`Promise.resolve(1)\n  .then(v => { throw v + 1; })\n  .catch(v => v + 1)\n  .then(v => console.log(v));`,
+[`3`,`2`,`1`,`Uma exceção não tratada (unhandled rejection)`],
+`O throw envia 2 ao catch, que retorna 3. O then final recebe 3.`],
+[`Qual a ordem impressa?`,`async function a() {\n  console.log(1);\n  await null;\n  console.log(2);\n}\nconsole.log(0);\na();\nconsole.log(3);`,
+[`0 1 3 2`,`0 1 2 3`,`1 0 2 3`,`0 3 1 2`],
+`a() roda síncrona até o primeiro await. O restante vira microtarefa e só executa depois do código síncrono.`],
+[`Qual o valor impresso?`,`class A {\n  constructor() { this.init(); }\n  init() { this.v = 'A'; }\n}\nclass B extends A {\n  x = 'campo';\n  init() { this.v = this.x ?? 'nenhum'; }\n}\nconsole.log(new B().v);`,
+[`nenhum`,`campo`,`A`,`undefined`],
+`Em classes derivadas, os campos só são inicializados depois que super() retorna. Quando init roda dentro de A, x ainda é undefined.`],
+[`Qual o valor de size?`,`console.log(new Set([1, '1', NaN, NaN, {}, {}]).size);`,
+[`5`,`3`,`4`,`6`],
+`Set usa SameValueZero: 1 e '1' diferem, NaN conta uma vez, e cada {} é uma referência distinta. Total: 5.`],
+[`O que é impresso?`,`const { a = 1, b = 2 } = { a: undefined, b: null };\nconsole.log(a, b);`,
+[`1 null`,`1 2`,`undefined null`,`undefined 2`],
+`O valor padrão só vale quando a propriedade é undefined. null é mantido.`],
+[`Quais os valores impressos?`,`const a = { x: { y: 1 } };\nconst b = { ...a };\nb.x.y = 2;\nconst c = structuredClone(a);\nc.x.y = 9;\nconsole.log(a.x.y, b.x === a.x, c.x === a.x);`,
+[`2 true false`,`1 false false`,`2 false false`,`9 true true`],
+`O spread faz cópia rasa, então b.x é a mesma referência. structuredClone faz cópia profunda.`],
+[`Qual o resultado?`,`console.log(['1', '2', '3'].map(parseInt));`,
+[`[1, NaN, NaN]`,`[1, 2, 3]`,`[1, 2, NaN]`,`[NaN, NaN, NaN]`],
+`map passa (valor, índice). Então roda parseInt('2', 1) e parseInt('3', 2): base inválida e dígito fora da base geram NaN.`],
+[`O que é impresso, em ordem?`,`function* g() {\n  const x = yield 1;\n  console.log(x);\n  yield x * 2;\n}\nconst it = g();\nit.next('a');\nconsole.log(it.next(5).value);`,
+[`5 e depois 10`,`a e depois 10`,`5 e depois 5`,`a e depois 2`],
+`O argumento do primeiro next() é descartado. O segundo next(5) vira o resultado do primeiro yield (x = 5), imprime 5 e entrega 10.`],
+[`O que acontece?`,`console.log(typeof a, typeof b);\nvar a = 1;\nlet b = 2;`,
+[`Lança ReferenceError (b está na zona morta temporal)`,`Imprime "undefined undefined"`,`Imprime "number number"`,`Imprime "undefined object"`],
+`var é içada e inicia undefined, mas let fica na TDZ. Até typeof lança ReferenceError nesse caso.`]
+];
+
+const PYQ=[
+[`O que é impresso?`,`def f(x, acc=[]):\n    acc.append(x)\n    return acc\n\nprint(f(1), f(2))`,
+[`[1, 2] [1, 2]`,`[1] [2]`,`[1] [1, 2]`,`[1, 2] [2]`],
+`O valor padrão é criado uma única vez, na definição. Os dois retornos são a mesma lista.`],
+[`Qual a saída?`,`fs = [lambda: i for i in range(3)]\nprint([f() for f in fs])`,
+[`[2, 2, 2]`,`[0, 1, 2]`,`[3, 3, 3]`,`[0, 0, 0]`],
+`Closures capturam a variável, não o valor. Ao chamar, i já vale 2 (último valor do range).`],
+[`Qual o valor de a?`,`a = [1, 2]\nb = a\nb += [3]\nc = a\nc = c + [4]\nprint(a)`,
+[`[1, 2, 3]`,`[1, 2]`,`[1, 2, 3, 4]`,`[1, 2, 4]`],
+`+= em lista altera no lugar (extend), afetando a. c + [4] cria uma lista nova e só rebinda c.`],
+[`O que é impresso?`,`t = ([1, 2], 3)\ntry:\n    t[0] += [4]\nexcept TypeError:\n    pass\nprint(t)`,
+[`([1, 2, 4], 3)`,`([1, 2], 3)`,`Nada: o erro encerra o programa`,`([1, 2, 4], 4)`],
+`A lista é estendida no lugar, mas depois a atribuição ao item da tupla falha com TypeError. A mutação já aconteceu.`],
+[`Qual a saída?`,`d = dict.fromkeys('ab', [])\nd['a'].append(1)\nprint(d)`,
+[`{'a': [1], 'b': [1]}`,`{'a': [1], 'b': []}`,`{'a': [], 'b': [1]}`,`{'a': 1, 'b': []}`],
+`fromkeys usa o mesmo objeto como valor para todas as chaves.`],
+[`Qual a saída?`,`g = (x * 2 for x in range(3))\nprint(list(g), list(g))`,
+[`[0, 2, 4] []`,`[0, 2, 4] [0, 2, 4]`,`[] []`,`[0, 2, 4] [2, 4]`],
+`Geradores são de uso único. A segunda consumição já encontra o gerador esgotado.`],
+[`O que é impresso?`,`a, *b, c = range(5)\nprint(a, b, c)`,
+[`0 [1, 2, 3] 4`,`0 (1, 2, 3) 4`,`0 [1, 2, 3, 4] 4`,`Erro: unpacking inválido`],
+`O operador * captura o miolo sempre como lista.`],
+[`O que acontece ao chamar f()?`,`x = 10\ndef f():\n    print(x)\n    x = 5\nf()`,
+[`UnboundLocalError`,`Imprime 10`,`Imprime 5`,`NameError`],
+`A atribuição torna x local em toda a função. O print lê a variável local antes de ela existir.`],
+[`O que é impresso?`,`def deco(fn):\n    def wrapper(*a, **k):\n        return fn(*a, **k)\n    return wrapper\n\n@deco\ndef ola():\n    """oi"""\n\nprint(ola.__name__, ola.__doc__)`,
+[`wrapper None`,`ola oi`,`wrapper oi`,`ola None`],
+`Sem functools.wraps, os metadados da função original são perdidos.`],
+[`Qual a saída?`,`class C:\n    items = []\n    n = 0\n\na, b = C(), C()\na.items.append(1)\na.n += 1\nprint(b.items, b.n, C.n)`,
+[`[1] 0 0`,`[1] 1 1`,`[] 0 0`,`[1] 1 0`],
+`items é atributo de classe compartilhado e mutado. a.n += 1 cria um atributo de instância em a, sem tocar em C.n.`],
+[`Qual o resultado?`,`l = list(range(10))\nprint(l[7:1:-2])`,
+[`[7, 5, 3]`,`[7, 5, 3, 1]`,`[2, 4, 6]`,`[1, 3, 5, 7]`],
+`Começa no índice 7, anda de 2 em 2 para trás e para antes do índice 1.`],
+[`O que f() retorna?`,`def f():\n    try:\n        raise ValueError\n    except ValueError:\n        return "x"\n    finally:\n        return "y"\n\nprint(f())`,
+[`y`,`x`,`ValueError`,`None`],
+`O return no finally sobrescreve o retorno anterior (e até exceções pendentes).`],
+[`Qual o resultado?`,`print(sorted(['bb', 'a', 'cc', 'd'], key=len, reverse=True))`,
+[`['bb', 'cc', 'a', 'd']`,`['cc', 'bb', 'd', 'a']`,`['a', 'd', 'bb', 'cc']`,`['bb', 'cc', 'd', 'a']`],
+`sorted é estável, inclusive com reverse=True: itens de chave igual mantêm a ordem original.`],
+[`O que é impresso?`,`print(-7 // 2, -7 % 2, round(2.5), round(3.5))`,
+[`-4 1 2 4`,`-3 -1 3 4`,`-4 1 3 4`,`-3 1 2 3`],
+`// arredonda para baixo e % acompanha o sinal do divisor. round usa arredondamento bancário (para o par mais próximo).`],
+[`O que acontece?`,`class P:\n    def __init__(self, x):\n        self.x = x\n    def __eq__(self, o):\n        return self.x == o.x\n\nprint({P(1)})`,
+[`TypeError: unhashable type: 'P'`,`{<__main__.P object>}`,`set()`,`AttributeError em __hash__`],
+`Ao definir __eq__ sem definir __hash__, Python zera __hash__ e a instância deixa de ser hashable.`]
+];
+
+const LANGS=[
+{id:'html',name:'HTML',glyph:'</>',desc:'Parser, semântica, formulários e acessibilidade. O que o navegador realmente faz com o seu markup.',q:HTMLQ},
+{id:'css',name:'CSS',glyph:'{ }',desc:'Cascata, especificidade, contextos de empilhamento, layout e seletores modernos.',q:CSSQ},
+{id:'js',name:'JavaScript',glyph:'JS',desc:'Event loop, closures, classes, promises e todas as armadilhas da linguagem.',q:JSQ},
+{id:'py',name:'Python',glyph:'py',desc:'Escopo, mutabilidade, iteradores, exceções e o modelo de objetos.',q:PYQ}
+];
+
+/* ============ APP ============ */
+const $=(s,r=document)=>r.querySelector(s);
+const app=$('#app');
+const pad=n=>String(n).padStart(2,'0');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let timers=[],S=null;
+const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
+const clearTimers=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]};
+const getBest=id=>{try{return JSON.parse(localStorage.getItem('dc_'+id))}catch(e){return null}};
+const setBest=(id,v)=>{try{const b=getBest(id);if(!b||v.score>b.score)localStorage.setItem('dc_'+id,JSON.stringify(v))}catch(e){}};
+const rank=p=>p===100?'MESTRE DA PROGRAMAÇÃO':p>=80?'ESPECIALISTA':p>=60?'AVANÇADO':p>=40?'INTERMEDIÁRIO':'INICIANTE';
+const MSG={
+'INICIANTE':'Ainda há muito chão pela frente. Releia as explicações e tente de novo: o gabarito muda de ordem a cada tentativa.',
+'INTERMEDIÁRIO':'Você conhece a base, mas as armadilhas da linguagem ainda te pegam. Falta pouco para virar o jogo.',
+'AVANÇADO':'Bom domínio. Os erros que sobraram estão nos detalhes que só aparecem em código real.',
+'ESPECIALISTA':'Nível alto. Poucas pessoas passam daqui sem consultar a documentação.',
+'MESTRE DA PROGRAMAÇÃO':'Gabarito perfeito. Nenhuma pegadinha passou. Respeito.'};
+
+function mount(html){
+  clearTimers();if(S)S.active=false;
+  const v=document.createElement('section');v.className='view';v.innerHTML=html;
+  app.replaceChildren(v);scrollTo(0,0);return v;
+}
+
+/* --- início --- */
+const SNIP=['const desafio = {','  linguagens: 4,','  perguntas: 60,','  nivel: "extremo",','  dicas: false','};','','if (!dominaProgramacao) {','  console.error("tente de novo");','}'].join('\n');
+function home(){
+  const v=mount(`<div class="hero"><div><p class="eyebrow">// plataforma de desafios</p>
+  <h1>Você realmente <em>domina</em> a programação?</h1>
+  <p class="lead">Quatro linguagens, sessenta perguntas. Trechos de código reais, erros escondidos e armadilhas que só aparecem em produção. Sem dicas e sem voltar atrás.</p>
+  <div class="cta"><button class="btn big" id="go">INICIAR DESAFIO</button><span class="hint">HTML · CSS · JavaScript · Python</span></div></div>
+  <div class="term" aria-hidden="true"><div class="tbar"><i></i><i></i><i></i><span>desafio.js</span></div><pre id="tt"></pre></div></div>`);
+  $('#go',v).onclick=menu;
+  const pre=$('#tt',v);let i=0;
+  timers.push(setInterval(()=>{i++;pre.textContent=SNIP.slice(0,i);if(i>SNIP.length+60)i=0},32));
+}
+
+/* --- seleção --- */
+function menu(){
+  const v=mount(`<div class="mhead"><p class="eyebrow">// 02 · selecione</p><h2>Escolha sua linguagem</h2>
+  <p class="sub">Cada questionário é independente. Faça um, faça todos, na ordem que quiser.</p></div><div class="grid" id="g"></div>`);
+  const g=$('#g',v);
+  LANGS.forEach((L,k)=>{
+    const b=getBest(L.id),c=document.createElement('article');
+    c.className='card';c.style.animationDelay=k*70+'ms';
+    c.innerHTML=`<div class="ctop"><span class="gl">${L.glyph.replace(/</g,'&lt;')}</span><span class="idx">${pad(k+1)}</span></div>
+    <h3>${L.name}</h3><p>${L.desc}</p>
+    <dl><div><dt>Dificuldade</dt><dd class="red">EXTREMO</dd></div><div><dt>Perguntas</dt><dd>${L.q.length}</dd></div><div><dt>Melhor</dt><dd>${b?b.pct+'%':'—'}</dd></div></dl>
+    <button class="btn">COMEÇAR</button>`;
+    c.querySelector('button').onclick=()=>start(L);
+    g.append(c);
+  });
+}
+
+/* --- carregamento --- */
+function start(L){
+  const list=shuffle(L.q).map(([q,code,o,e])=>({q,code,e,opts:shuffle(o.map((t,i)=>({t,ok:i===0})))}));
+  S={L,list,i:0,hits:0,sel:null,done:false,active:false};
+  const v=mount(`<div class="load"><p class="eyebrow">// carregando</p><pre id="ll"></pre><div class="bar"><i id="lb"></i></div></div>`);
+  const lines=[`$ carregar ${L.id}.questoes`,`> embaralhando ${list.length} perguntas... ok`,'> validando gabarito... ok','> iniciando sessão'];
+  const ll=$('#ll',v),lb=$('#lb',v);let n=0;
+  const t=setInterval(()=>{n++;ll.textContent=lines.slice(0,n).join('\n');lb.style.width=n/lines.length*100+'%';
+    if(n>=lines.length){clearInterval(t);later(question,260)}},260);
+  timers.push(t);
+}
+
+/* --- pergunta --- */
+function question(){
+  const {L,list,i}=S,Q=list[i],n=list.length;
+  const v=mount(`<div class="qhead"><button class="back" id="exit">‹ MENU</button><span class="tag">${L.name}</span>
+  <span class="cnt">PERGUNTA <b>${pad(i+1)}</b>/${pad(n)}</span></div>
+  <div class="bar"><i id="pb" style="width:${i/n*100}%"></i></div>
+  <h2 class="qt" id="qt"></h2><pre class="code" id="code" hidden><code></code></pre>
+  <div class="opts" id="opts" role="radiogroup"></div>
+  <div class="actions"><button class="btn" id="ok" disabled>CONFIRMAR RESPOSTA</button>
+  <button class="btn ghost" id="next" disabled>${i+1<n?'PRÓXIMA PERGUNTA':'VER RESULTADO'}</button></div>
+  <div class="why" id="why" hidden></div>`);
+  S.sel=null;S.done=false;S.active=true;
+  $('#qt',v).textContent=Q.q;
+  if(Q.code){const c=$('#code',v);c.hidden=false;c.firstChild.textContent=Q.code}
+  const opts=$('#opts',v),btns=[];
+  Q.opts.forEach((o,k)=>{
+    const b=document.createElement('button');b.className='opt';b.setAttribute('role','radio');
+    b.innerHTML='<span class="ltr"></span><span class="tx"></span>';
+    $('.ltr',b).textContent='ABCD'[k];$('.tx',b).textContent=o.t;
+    b.onclick=()=>pick(k);opts.append(b);btns.push(b);
+  });
+  const ok=$('#ok',v),next=$('#next',v),why=$('#why',v),pb=$('#pb',v);
+  S.pick=pick;S.confirm=confirm;S.next=advance;
+  function pick(k){
+    if(S.done)return;S.sel=k;
+    btns.forEach((b,j)=>{b.classList.toggle('sel',j===k);b.setAttribute('aria-checked',j===k)});
+    ok.disabled=false;
+  }
+  function confirm(){
+    if(S.sel===null||S.done)return;
+    S.done=true;const right=Q.opts[S.sel].ok;if(right)S.hits++;
+    btns.forEach((b,j)=>{b.disabled=true;b.classList.remove('sel');
+      if(Q.opts[j].ok)b.classList.add('ok');else if(j===S.sel)b.classList.add('bad')});
+    why.hidden=false;why.className='why '+(right?'g':'r');
+    why.innerHTML='<b></b><span></span>';
+    $('b',why).textContent=right?'✓ RESPOSTA CORRETA':'✗ RESPOSTA INCORRETA';
+    $('span',why).textContent=Q.e;
+    pb.style.width=(i+1)/n*100+'%';
+    ok.disabled=true;next.disabled=false;next.focus({preventScroll:true});
+    why.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function advance(){if(!S.done)return;if(S.i+1<n){S.i++;question()}else result()}
+  ok.onclick=confirm;next.onclick=advance;
+  $('#exit',v).onclick=()=>{if(confirm_exit())menu()};
+}
+const confirm_exit=()=>window.confirm('Sair do desafio? O progresso desta tentativa será perdido.');
+
+document.addEventListener('keydown',e=>{
+  if(!S||!S.active)return;
+  const k=e.key.toLowerCase(),i='abcd'.indexOf(k);
+  if(i>-1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){S.pick(i)}
+  else if(e.key==='Enter'){
+    const a=document.activeElement;if(a&&(a.id==='ok'||a.id==='next'||a.id==='exit'))return;
+    e.preventDefault();S.done?S.next():S.confirm();
+  }
+});
+
+/* --- resultado --- */
+function result(){
+  const {L,list,hits}=S,n=list.length,pct=Math.round(hits/n*100),score=hits*100,r=rank(pct),C=339.29;
+  setBest(L.id,{pct,score});
+  const v=mount(`<div class="res"><p class="eyebrow">// sessão ${L.name} encerrada</p><h2>Desafio concluído</h2>
+  <div class="rrow"><div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="fg" cx="60" cy="60" r="54"/></svg>
+  <div class="rc"><b id="pc">0%</b><span>aproveitamento</span></div></div>
+  <div><span class="rank">${r}</span><p class="msg">${MSG[r]}</p>
+  <dl class="stats"><div><dt>Pontuação</dt><dd id="sc">0</dd><small>de ${n*100}</small></div>
+  <div><dt>Corretas</dt><dd style="color:var(--ok)">${hits}</dd><small>de ${n}</small></div>
+  <div><dt>Incorretas</dt><dd style="color:var(--red)">${n-hits}</dd><small>de ${n}</small></div></dl></div></div>
+  <div class="actions"><button class="btn" id="again">TENTAR NOVAMENTE</button><button class="btn ghost" id="back">VOLTAR AO MENU</button></div></div>`);
+  const fg=$('#fg',v),pc=$('#pc',v),sc=$('#sc',v),ring=$('.ring',v);
+  fg.style.strokeDasharray=C;fg.style.strokeDashoffset=C;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>fg.style.strokeDashoffset=C*(1-pct/100)));
+  const t0=performance.now();
+  const tick=t=>{const k=Math.min(1,(t-t0)/1100);pc.textContent=Math.round(pct*k)+'%';sc.textContent=Math.round(score*k);if(k<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  if(pct>=60)for(let i=0;i<30;i++){
+    const c=document.createElement('i');c.className='confetti';const a=Math.random()*6.28,d=90+Math.random()*130;
+    c.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--a:${Math.random()*540}deg;animation-delay:${900+Math.random()*250}ms`;
+    ring.append(c);
+  }
+  $('#again',v).onclick=()=>start(L);
+  $('#back',v).onclick=menu;
+}
+
+$('#brand').onclick=e=>{e.preventDefault();home()};
+home();
+</script>
+</body>
+</html>
